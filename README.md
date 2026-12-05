@@ -1,44 +1,17 @@
 # TP Jenkins Pipeline
 
-Dépôt de l’exercice **Jenkins Pipeline** de Najim Badr Eddine.
+Dépôt du TP Jenkins Pipeline de Najim Badr Eddine.
 
-## Contenu
+Le projet contient un pipeline déclaratif Jenkins, une calculatrice Java avec tests JUnit 5 et un rapport court dans RAPPORT.md.
 
-- `Jenkinsfile` : pipeline déclaratif en cinq étapes.
-- `maven/` : calculatrice Java et tests JUnit 5.
-- `RAPPORT.md` : objectif, étapes et vérification.
-- `docs/screenshots/` : captures réelles des builds Jenkins.
+## Exécution Jenkins
 
-## Compiler et lancer
+Le dernier build (#3), lancé par un push GitHub via le webhook ngrok, est réussi.
 
-```bash
-cd maven
-mvn -B clean verify
-java -jar target/calculator.jar
-```
+![Étapes du pipeline Jenkins](docs/screenshots/pipeline-stages-crop.png)
 
-## Jenkins et ngrok
+![Rapport Jenkins : les cinq tests passent](docs/screenshots/pipeline-tests-desktop.png)
 
-Le job Jenkins utilise **Pipeline script from SCM** avec ce dépôt et `Jenkinsfile`. Un webhook GitHub sur les pushes pointe vers `/github-webhook/` à travers le tunnel ngrok. Le jeton ngrok est configuré localement et n’est pas enregistré dans Git. Pour refaire la configuration, utilisez `ngrok config add-authtoken <VOTRE_TOKEN_NGROK>`, puis `ngrok http 8080`.
+![Résumé du build Jenkins réussi](docs/screenshots/pipeline-success-desktop.png)
 
-## Captures de l’exécution Jenkins
-
-Le build **#2** est réussi. Les cinq tests passent.
-
-### Étapes du pipeline
-
-![Checkout et premières étapes Jenkins](docs/screenshots/pipeline-stages.jpg)
-
-![Build, tests, package et fin du pipeline](docs/screenshots/pipeline-stages-completion.jpg)
-
-### Tests JUnit
-
-![Les cinq tests passent dans Jenkins](docs/screenshots/pipeline-tests.jpg)
-
-### Build terminé
-
-![Build Jenkins réussi](docs/screenshots/pipeline-success.jpg)
-
-### Console Jenkins
-
-![Jenkins console finishes with SUCCESS](docs/screenshots/pipeline-console-success.jpg)
+Le jeton ngrok est configuré localement et n'est pas stocké dans ce dépôt.
