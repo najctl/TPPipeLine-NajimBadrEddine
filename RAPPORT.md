@@ -23,3 +23,7 @@ Depuis le dossier `maven`, executer `mvn -B clean verify`, puis `java -jar targe
 ## Resultat
 
 Le pipeline est configure pour s'arreter au premier echec et publier le rapport de tests meme si l'etape de test echoue. Les captures d'une execution Jenkins reelle seront ajoutees dans `captures/` apres l'execution du job.
+
+## Declenchement par webhook
+
+Pour une execution automatique, exposer temporairement Jenkins avec `ngrok http 8080` apres avoir enregistre son propre jeton ngrok localement. Ajouter dans **GitHub > Settings > Webhooks** l'URL `https://<URL_NGROK>/github-webhook/`, le type `application/json` et l'evenement push. Installer le plugin Jenkins **GitHub** et activer le declencheur GitHub hook du job. Ne jamais committer de jeton ou d'URL temporaire.
